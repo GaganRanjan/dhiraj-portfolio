@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────
+   Design tokens — Iridescent Aurora (dark)
+   ───────────────────────────────────────────── */
+:root {
+  --ink:        #07070D;
+  --ink-2:      #0C0D17;
+  --paper:      #F5F6FA;
+  --muted:      #A2A5B6;
+  --subtle:     #6A6E82;
+  --line:       rgba(255,255,255,0.08);
+  --glass:      rgba(255,255,255,0.04);
+  --glass-2:    rgba(255,255,255,0.06);
+
+  --iris:       #6366F1;
+  --violet:     #8B5CF6;
+  --fuchsia:    #D946EF;
+  --cyan:       #22D3EE;
+  --teal:       #2DD4BF;
+  --rose:       #FB7185;
+
+  --grad-iris:  linear-gradient(100deg, #6366F1, #8B5CF6, #D946EF, #22D3EE);
+  --grad-conic: conic-gradient(from 180deg at 50% 50%, #6366F1, #8B5CF6, #D946EF, #FB7185, #22D3EE, #2DD4BF, #6366F1);
+}
+
+* , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  /* base radial wash so WebGL load is seamless */
+  background-image:
+    radial-gradient(120% 80% at 15% -10%, rgba(99,102,241,0.18), transparent 60%),
+    radial-gradient(100% 70% at 90% 10%, rgba(217,70,239,0.12), transparent 55%);
+  background-attachment: fixed;
+}
+
+@media (pointer: coarse) { body { cursor: auto; } }
+
+::selection { background: rgba(139,92,246,0.35); color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--iris), var(--fuchsia));
+  border-radius: 99px;
+}
+
+/* ─── Layout helpers ─── */
+.section-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+@media (max-width: 640px) { .section-container { padding: 0 1.25rem; } }
+
+.main-body { position: relative; z-index: 2; }
+
+/* ─── Typography ─── */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono-brand { font-family: 'JetBrains Mono', monospace; }
+
+.text-gradient {
+  background: var(--grad-iris);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientX 8s ease infinite;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px; height: 1px;
+  background: linear-gradient(90deg, var(--cyan), transparent);
+}
+
+/* ─── Glass cards ─── */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+.glass-hover { transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .4s, background .4s, box-shadow .4s; }
+.glass-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139,92,246,0.45);
+  background: var(--glass-2);
+  box-shadow: 0 24px 60px -20px rgba(99,102,241,0.35);
+}
+
+/* Gradient border ring */
+.ring-grad { position: relative; }
+.ring-grad::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--grad-iris);
+  background-size: 200% auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .4s;
+  animation: gradientX 6s linear infinite;
+}
+.ring-grad:hover::before { opacity: 1; }
+
+/* ─── Buttons ─── */
+.btn-grad {
+  position: relative;
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: linear-gradient(100deg, var(--iris), var(--violet), var(--fuchsia));
+  background-size: 200% auto;
+  color: #fff; font-weight: 600;
+  border-radius: 99px;
+  overflow: hidden;
+  transition: background-position .6s, box-shadow .4s, transform .3s;
+  box-shadow: 0 10px 30px -10px rgba(139,92,246,0.6);
+}
+.btn-grad:hover { background-position: right center; box-shadow: 0 16px 40px -12px rgba(217,70,239,0.7); }
+.btn-grad:active { transform: scale(.97); }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  border-radius: 99px;
+  color: var(--paper);
+  transition: border-color .3s, background .3s, color .3s;
+}
+.btn-ghost:hover { border-color: rgba(34,211,238,0.5); background: var(--glass-2); }
+
+/* ─── Chips ─── */
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem; letter-spacing: .04em;
+  padding: .4rem .8rem;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--muted);
+  transition: color .3s, border-color .3s, background .3s, transform .3s;
+}
+.chip:hover { color: #fff; border-color: rgba(139,92,246,0.5); transform: translateY(-2px); }
+
+/* ─── Custom cursor ─── */
+.cursor-dot {
+  position: fixed; top: 0; left: 0;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cyan);
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(139,92,246,0.7);
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .25s, height .25s, border-color .25s, background .25s;
+}
+.cursor-ring.cursor-hover { width: 56px; height: 56px; background: rgba(139,92,246,0.12); border-color: var(--fuchsia); }
+.cursor-dot.cursor-hover { background: var(--fuchsia); }
+.cursor-ring.cursor-disable, .cursor-dot.cursor-disable { opacity: 0; }
+@media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+
+/* ─── Scroll progress bar ─── */
+.scroll-progress {
+  height: 2px;
+  background: var(--grad-iris);
+  background-size: 200% auto;
+  animation: gradientX 6s linear infinite;
+  box-shadow: 0 0 12px rgba(139,92,246,0.8);
+}
+
+/* ─── Grain overlay ─── */
+.grain::after {
+  content: '';
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ─── WebGL canvas mount ─── */
+.aurora-canvas {
+  position: fixed; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Global dark scrim above the aurora, below content — keeps text legible everywhere */
+.aurora-scrim {
+  position: fixed; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(125% 95% at 78% 5%, rgba(7,7,13,0.10), rgba(7,7,13,0.48) 58%, rgba(7,7,13,0.74) 100%);
+}
+
+/* ─── Marquee ─── */
+.marquee-track { display: inline-flex; white-space: nowrap; animation: marquee 38s linear infinite; }
+
+/* ─── Reveal helpers (GSAP toggles these) ─── */
+.reveal { opacity: 0; }
+
+/* ─── Section divider line ─── */
+.hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+
+/* ─── Loading bar ─── */
+.loading-bar-fill {
+  background: var(--grad-iris);
+  background-size: 200% auto;
+  animation: gradientX 4s linear infinite;
+  transition: width .4s ease;
+}
+
+/* Char split (role typewriter) */
+.char-wrap { display: inline-block; overflow: hidden; vertical-align: top; }
+.char { display: inline-block; }
+
+/* When a gradient element is char-split, the gradient lives on the parent and
+   the child .char spans would render transparent (no background of their own).
+   Re-inherit the gradient onto the split pieces so they stay visible. */
+.text-gradient .char-wrap,
+.text-gradient .char {
+  background: inherit;
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide native focus glow but keep a11y ring */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px;
+}
+
+/* utility: number/stat */
+.stat-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1; }
